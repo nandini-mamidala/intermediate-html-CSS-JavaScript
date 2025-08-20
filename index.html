@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset='utf-8'>
+  <meta http-equiv='X-UA-Compatible' content='IE=edge'>
+  <title>CONTACT FORM</title>
+  <meta name='viewport' content='width=device-width, initial-scale=1'>
+  <style>
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background-color: lightgray;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+    .contactform {
+      border-radius: 12px;
+      background: #fff;
+      padding: 20px 30px;
+      width: 350px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    .contactform h2 {
+      color: #333;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .form-group { margin-bottom: 15px; text-align: left; }
+    label { display: block; margin-bottom: 5px; color: #444; font-weight: bold; }
+    input, textarea {
+      width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 8px; font-size: 14px;
+    }
+    input:focus, textarea:focus { border-color: #007BFF; outline: none; }
+    .error { color: red; font-size: 13px; margin-top: 5px; display: none; }
+    .invalid { border-color: red; }
+    button {
+      width: 100%; padding: 12px; border: none; border-radius: 8px;
+      background: #007BFF; color: white; font-size: 16px; cursor: pointer; transition: 0.3s ease;
+    }
+    button:hover { background: #0056b3; color: white; }
+  </style>
+</head>
+<body>
+  <div class="contactform">
+    <h2>Contact Us</h2>
+    
+    <form id="contactForm" novalidate>
+      <div class="form-group">
+        <label for="name">NAME</label>
+        <input type="text" id="name" name="name" placeholder="ENTER YOUR NAME">
+        <div class="error" id="nameError">Please enter your name</div>
+      </div>
+
+      <div class="form-group">
+        <label for="email">EMAIL</label>
+        <input type="email" id="email" name="email" placeholder="ENTER YOUR EMAIL">
+        <div class="error" id="emailError">Please enter a valid email</div>
+      </div>
+
+      <div class="form-group">
+        <label for="password">PASSWORD</label>
+        <input type="password" id="password" name="password" placeholder="ENTER YOUR PASSWORD">
+        <div class="error" id="passwordError">Password must be at least 6 characters</div>
+      </div>
+
+      <div class="form-group">
+        <label for="message">MESSAGE</label>
+        <textarea id="message" name="message" rows="4" placeholder="Type your message"></textarea>
+        <div class="error" id="messageError">Message cannot be empty</div>
+      </div>
+
+      <button type="submit">Submit</button>
+    </form>
+  </div>
+
+  <script>
+    const form = document.getElementById("contactForm");
+    const fields = {
+      name: document.getElementById("name"),
+      email: document.getElementById("email"),
+      password: document.getElementById("password"),
+      message: document.getElementById("message"),
+    };
+    const errors = {
+      name: document.getElementById("nameError"),
+      email: document.getElementById("emailError"),
+      password: document.getElementById("passwordError"),
+      message: document.getElementById("messageError"),
+    };
+
+    function showError(fieldKey, msg) {
+      errors[fieldKey].textContent = msg;
+      errors[fieldKey].style.display = "block";
+      fields[fieldKey].classList.add("invalid");
+    }
+    function hideError(fieldKey) {
+      errors[fieldKey].style.display = "none";
+      fields[fieldKey].classList.remove("invalid");
+    }
+
+    function validate() {
+      let problems = [];
+
+      
+      const nameVal = fields.name.value.trim();
+      if (nameVal === "") {
+        showError("name", "Please enter your name");
+        problems.push("Name is required");
+      } else {
+        hideError("name");
+      }
+
+    
+      const emailVal = fields.email.value.trim();
+      const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+      if (!emailRe.test(emailVal)) {
+        showError("email", "Please enter a valid email");
+        problems.push("Valid email is required");
+      } else {
+        hideError("email");
+      }
+
+      
+      const passVal = fields.password.value;
+
+const passwordPattern = /^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{6,}$/;
+
+if (!passwordPattern.test(passVal)) {
+  showError("password", "Password must be at least 6 characters and contain both letters & numbers");
+  problems.push("Password must be a mix of letters and numbers");
+} else {
+  hideError("password");
+}
+
+      
+      const msgVal = fields.message.value.trim();
+      if (msgVal === "") {
+        showError("message", "Message cannot be empty");
+        problems.push("Message cannot be empty");
+      } else {
+        hideError("message");
+      }
+
+      return problems;
+    }
+
+  
+    Object.keys(fields).forEach(key => {
+      fields[key].addEventListener("input", () => {
+        validate(); 
+      });
+    });
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault(); 
+      const problems = validate();
+
+      if (problems.length > 0) {
+        alert("Please fix the following:\n\n- " + problems.join("\n- "));
+        return;
+      }
+
+      
+      alert(" Details look good! Your message has been recorded.");
+      form.reset();
+    
+      Object.keys(errors).forEach(hideError);
+    });
+  </script>
+</body>
+</html>
